@@ -1,0 +1,5 @@
+# Dependencies
+node_modules/
+
+# Vendored third-party AI-agent toolkit (not part of the ShreemSports app)
+ponytail/

@@ -1,0 +1,163 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------ */
+/*  ShreemSports design tokens                                         */
+/* ------------------------------------------------------------------ */
+@theme {
+  --color-linen: #faf3e1;
+  --color-cotton: #f5e7c6;
+  --color-tangerine: #ff6d1f;
+  --color-ink: #222222;
+
+  --font-display: "Archivo Black", "Arial Black", ui-sans-serif, system-ui,
+    sans-serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI",
+    Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+/* ------------------------------------------------------------------ */
+/*  Base                                                               */
+/* ------------------------------------------------------------------ */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-linen font-sans text-ink antialiased;
+  }
+
+  ::selection {
+    @apply bg-tangerine text-linen;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/*  Keyframes                                                          */
+/* ------------------------------------------------------------------ */
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes chevron-bounce {
+  0%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.9;
+  }
+  50% {
+    transform: translateY(8px);
+    opacity: 0.35;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/*  Utilities                                                          */
+/* ------------------------------------------------------------------ */
+/* Infinite marquee track — duplicate content and slide -50%           */
+.animate-marquee {
+  animation: marquee 30s linear infinite;
+}
+.marquee-paused:hover .animate-marquee {
+  animation-play-state: paused;
+}
+
+.animate-chevron {
+  animation: chevron-bounce 1.6s ease-in-out infinite;
+}
+
+/* Scroll-reveal (driven by IntersectionObserver toggling .reveal-visible) */
+.reveal {
+  opacity: 0;
+  transform: translateY(26px);
+  transition:
+    opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+.reveal-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Hide scrollbars for carousels but keep scrollability */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Warm, earthy color grade applied to editorial/lifestyle photos so they
+   harmonize with the linen/cotton/tangerine palette */
+.img-warm {
+  filter: sepia(0.14) saturate(1.08) contrast(1.02) brightness(1.01);
+}
+
+/* Blend clean product shots (shot on white) into the linen backdrop */
+.img-blend {
+  mix-blend-mode: multiply;
+}
+
+/* Diagonal, athletic section cut (bottom-right corner sliced up) */
+.clip-angle {
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 6vw), 0 100%);
+}
+
+/* Animated nav underline */
+.nav-link {
+  position: relative;
+}
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  height: 2px;
+  width: 100%;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.22s ease;
+}
+.nav-link:hover::after {
+  transform: scaleX(1);
+}
+
+@keyframes section-pulse-kf {
+  0% {
+    background-color: transparent;
+  }
+  20% {
+    background-color: rgba(255, 109, 31, 0.08);
+  }
+  100% {
+    background-color: transparent;
+  }
+}
+
+.section-pulse {
+  animation: section-pulse-kf 1s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee,
+  .animate-chevron,
+  .section-pulse {
+    animation: none;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
